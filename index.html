@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            text-align: center;
+        }
+        img{
+            width: 500px;
+            height: 300px;
+        }
+        button{
+            margin: auto;
+            margin-top: 20px;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 10px;
+            cursor: pointer;
+        }
+        .stop{
+            background-color: brown;
+        }
+        .start{
+            background-color: green;
+        }
+    </style>
+</head>
+<body>
+    <img src="img/1.jpg" alt="">
+    <div>
+        <button class="stop">stop</button>
+        <button class="start">start</button>
+    </div>
+    <script>
+        let stop =document.querySelector(".stop")
+        let start = document.querySelector(".start")
+        let img =document.querySelector("img")
+        let i=2;
+        let hand = setInterval(swap,1000)
+        function swap(){
+        img.src=`img/${i}.jpg`
+        i++;
+        if(i===4)
+            i=1;
+        }
+        stop.addEventListener("click",()=>{
+            clearInterval(hand)
+        })
+        start.addEventListener("click",()=>{
+            clearInterval(hand)
+            hand = setInterval(swap,1000)
+        })
+    </script>
+</body>
+</html>
